@@ -1,12 +1,14 @@
 ## 1. Schema Design
 ## 📊 Tables and Relationships
 -- Company Table
+
 CREATE TABLE Company (
     id INT PRIMARY KEY,
     name VARCHAR(255) NOT NULL
 );
 
 -- Warehouse Table
+
 CREATE TABLE Warehouse (
     id INT PRIMARY KEY,
     company_id INT NOT NULL,
@@ -15,6 +17,7 @@ CREATE TABLE Warehouse (
 );
 
 -- Product Table
+
 CREATE TABLE Product (
     id INT PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
@@ -24,6 +27,7 @@ CREATE TABLE Product (
 );
 
 -- Inventory Table (Product in Warehouses)
+
 CREATE TABLE Inventory (
     id INT PRIMARY KEY,
     product_id INT NOT NULL,
@@ -35,6 +39,7 @@ CREATE TABLE Inventory (
 );
 
 -- Inventory Log Table (Track changes)
+
 CREATE TABLE Inventory_Log (
     id INT PRIMARY KEY,
     product_id INT NOT NULL,
@@ -46,6 +51,7 @@ CREATE TABLE Inventory_Log (
 );
 
 -- Supplier Table
+
 CREATE TABLE Supplier (
     id INT PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
@@ -53,6 +59,7 @@ CREATE TABLE Supplier (
 );
 
 -- Product-Supplier Mapping (Many-to-Many)
+
 CREATE TABLE Product_Supplier (
     product_id INT,
     supplier_id INT,
@@ -62,6 +69,7 @@ CREATE TABLE Product_Supplier (
 );
 
 -- Bundle Table (Product composed of other products)
+
 CREATE TABLE Bundle (
     id INT PRIMARY KEY,
     parent_product_id INT NOT NULL,
@@ -72,23 +80,23 @@ CREATE TABLE Bundle (
 );
 
 ## 🔗 Relationships Overview
-One Company → Many Warehouses
-One Product → Many Warehouses (via Inventory)
-One Product → Many Suppliers
-One Product → Many Products (Bundle relationship)
+    --One Company → Many Warehouses
+    --One Product → Many Warehouses (via Inventory)
+    --One Product → Many Suppliers
+    --One Product → Many Products (Bundle relationship)
 
 ## ❓ 2. Missing Requirements / Questions
 
 To clarify incomplete requirements, I would ask:
 
-Can a product have multiple suppliers or only one?
-What defines “inventory change”? (manual update, sales, returns, etc.)
-Should inventory logs store user/system info?
-How are bundles priced? (sum of products or separate pricing?)
-Can warehouses transfer stock between each other?
-What defines “recent activity” for alerts?
-Should products have categories or types?
-Can suppliers supply multiple companies?
+    Can a product have multiple suppliers or only one?
+    What defines “inventory change”? (manual update, sales, returns, etc.)
+    Should inventory logs store user/system info?
+    How are bundles priced? (sum of products or separate pricing?)
+    Can warehouses transfer stock between each other?
+    What defines “recent activity” for alerts?
+    Should products have categories or types?
+    Can suppliers supply multiple companies?
 
 ## 💡 3. Design Decisions & Justification
 🔹 Normalization
